@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Heart Rain 2</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#05060f;font-family:system-ui,sans-serif}.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;color:#99a}canvas{display:block}</style></head><body><div class=brand>AMER KARIM</div><canvas id=c></canvas><div class=credit>Heart Rain 2. Original idea, code by Amer Karim. Runs forever, state saved.</div><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const Q=new URLSearchParams(location.search),K='ak_Heart-Rain-2',R=(a,b)=>a+Math.random()*(b-a);let T=0,paused=false,mx=0,my=0,S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.age=S.age||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}setInterval(save,3000);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(f)});
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}}
+let P=[];function init(){P=[]}function step(){g.fillStyle='rgba(5,6,15,.25)';g.fillRect(0,0,W,H);if(P.length<70&&T%12==0)P.push({x:R(0,W),y:H+20,s:R(8,30),v:R(.5,2),h:320+R(-20,20),p:R(0,6)});
+P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(T*.02+p.p)*.8+(mx?(mx-p.x)*.0006:0);g.fillStyle='hsl('+p.h+',90%,60%)';g.beginPath();const s=p.s;g.moveTo(p.x,p.y+s*.3);g.bezierCurveTo(p.x,p.y,p.x-s*.5,p.y,p.x-s*.5,p.y+s*.3);g.bezierCurveTo(p.x-s*.5,p.y+s*.6,p.x,p.y+s*.8,p.x,p.y+s);g.bezierCurveTo(p.x,p.y+s*.8,p.x+s*.5,p.y+s*.6,p.x+s*.5,p.y+s*.3);g.bezierCurveTo(p.x+s*.5,p.y,p.x,p.y,p.x,p.y+s*.3);g.fill()});P=P.filter(p=>p.y>-60)}
+function f(){if(paused)return;try{step()}catch(e){init()}T++;S.age++;requestAnimationFrame(f)}
+init();loop(()=>step());f();
+</script></body></html>
