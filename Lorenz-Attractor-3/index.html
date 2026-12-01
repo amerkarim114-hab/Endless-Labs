@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lorenz Attractor 3</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#05060f;font-family:system-ui,sans-serif}.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;color:#99a}canvas{display:block}</style></head><body><div class=brand>AMER KARIM</div><canvas id=c></canvas><div class=credit>Lorenz Attractor 3. Original idea, code by Amer Karim. Runs forever, state saved.</div><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const Q=new URLSearchParams(location.search),K='ak_Lorenz-Attractor-3',R=(a,b)=>a+Math.random()*(b-a);let T=0,paused=false,mx=0,my=0,S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.age=S.age||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}setInterval(save,3000);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(f)});
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}}
+let x,y,z,tr;function init(){x=R(.1,1);y=R(.1,1);z=R(.1,1);tr=[]}function step(){const s=12,r=30,b=2.667,d=.005;for(let i=0;i<3;i++){const dx=s*(y-x),dy=x*(r-z)-y,dz=x*y-b*z;x+=dx*d;y+=dy*d;z+=dz*d;tr.push([x,y,z])}if(tr.length>1800)tr.splice(0,3);g.fillStyle='#05060f';g.fillRect(0,0,W,H);const sc=Math.min(W,H)/55,a=T*.004;tr.forEach((p,i)=>{const X=p[0]*Math.cos(a)-p[1]*Math.sin(a);g.fillStyle='hsla('+(40+i/8)+',90%,60%,'+i/tr.length+')';g.fillRect(W/2+X*sc,H/2+(p[2]-25)*sc,2,2)});if(Math.abs(x)>200)init()}
+function f(){if(paused)return;try{step()}catch(e){init()}T++;S.age++;requestAnimationFrame(f)}
+init();loop(()=>step());f();
+</script></body></html>
