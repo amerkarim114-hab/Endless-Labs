@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Life Garden 1</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#05060f;font-family:system-ui,sans-serif}.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;color:#99a}canvas{display:block}</style></head><body><div class=brand>AMER KARIM</div><canvas id=c></canvas><div class=credit>Life Garden 1. Original idea, code by Amer Karim. Runs forever, state saved.</div><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const Q=new URLSearchParams(location.search),K='ak_Life-Garden-1',R=(a,b)=>a+Math.random()*(b-a);let T=0,paused=false,mx=0,my=0,S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.age=S.age||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}setInterval(save,3000);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(f)});
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}}
+let N,G,cs;function init(){cs=8;N=[Math.ceil(W/cs),Math.ceil(H/cs)];G=Array.from({length:N[0]},()=>Array.from({length:N[1]},()=>Math.random()<.25?1:0))}let pop=0;function step(){if(T%4)return;const n=G.map(a=>a.slice());pop=0;for(let i=0;i<N[0];i++)for(let j=0;j<N[1];j++){let k=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(a||b)k+=G[(i+a+N[0])%N[0]][(j+b+N[1])%N[1]];n[i][j]=G[i][j]?(k==2||k==3?1:0):(k==3?1:0);pop+=n[i][j]}G=n;if(pop<8||T%900==0)init();if(mx){const i=Math.floor(mx/cs),j=Math.floor(my/cs);if(G[i])G[i][j]=1}g.fillStyle='#05060f';g.fillRect(0,0,W,H);for(let i=0;i<N[0];i++)for(let j=0;j<N[1];j++)if(G[i][j]){g.fillStyle='hsl('+(330+i*2)+',80%,60%)';g.fillRect(i*cs,j*cs,cs-1,cs-1)}}
+function f(){if(paused)return;try{step()}catch(e){init()}T++;S.age++;requestAnimationFrame(f)}
+init();loop(()=>step());f();
+</script></body></html>
