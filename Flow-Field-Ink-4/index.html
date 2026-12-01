@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Flow Field Ink 4</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#05060f;font-family:system-ui,sans-serif}.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;color:#99a}canvas{display:block}</style></head><body><div class=brand>AMER KARIM</div><canvas id=c></canvas><div class=credit>Flow Field Ink 4. Original idea, code by Amer Karim. Runs forever, state saved.</div><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const Q=new URLSearchParams(location.search),K='ak_Flow-Field-Ink-4',R=(a,b)=>a+Math.random()*(b-a);let T=0,paused=false,mx=0,my=0,S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.age=S.age||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}setInterval(save,3000);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(f)});
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}}
+let P;function init(){P=Array.from({length:2000},()=>({x:R(0,W),y:R(0,H),l:R(50,300)}));g.fillStyle='#05060f';g.fillRect(0,0,W,H)}function step(){g.fillStyle='rgba(5,6,15,.04)';g.fillRect(0,0,W,H);P.forEach(p=>{const a=Math.sin(p.x*0.008+T*.004)+Math.cos(p.y*0.008-T*.003);p.x+=Math.cos(a*3)*1.5;p.y+=Math.sin(a*3)*1.5;p.l--;g.fillStyle='hsla('+(150+a*40)+',90%,60%,.7)';g.fillRect(p.x,p.y,1.5,1.5);if(p.l<0||p.x<0||p.y<0||p.x>W||p.y>H){p.x=R(0,W);p.y=R(0,H);p.l=R(50,300)}})}
+function f(){if(paused)return;try{step()}catch(e){init()}T++;S.age++;requestAnimationFrame(f)}
+init();loop(()=>step());f();
+</script></body></html>
