@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>N-Body Orbits 1</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;background:#05060f;font-family:system-ui,sans-serif}.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;color:#99a}canvas{display:block}</style></head><body><div class=brand>AMER KARIM</div><canvas id=c></canvas><div class=credit>N-Body Orbits 1. Original idea, code by Amer Karim. Runs forever, state saved.</div><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const Q=new URLSearchParams(location.search),K='ak_N-Body-Orbits-1',R=(a,b)=>a+Math.random()*(b-a);let T=0,paused=false,mx=0,my=0,S={};
+try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.age=S.age||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}setInterval(save,3000);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(f)});
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}}
+let B;function init(){B=Array.from({length:3},()=>({x:R(-1,1),y:R(-1,1),vx:R(-.3,.3),vy:R(-.3,.3),m:R(.5,2),h:R(0,360)}))}function step(){g.fillStyle='rgba(5,6,15,.2)';g.fillRect(0,0,W,H);const sc=Math.min(W,H)/3;for(let k=0;k<3;k++){B.forEach(a=>{B.forEach(b=>{if(a!=b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)+.15;a.vx+=dx/d**3*b.m*.0004;a.vy+=dy/d**3*b.m*.0004}})});B.forEach(a=>{a.x+=a.vx;a.y+=a.vy;a.vx*=.99999})}B.forEach(a=>{g.fillStyle='hsl('+(200+a.h/6)+',90%,65%)';g.beginPath();g.arc(W/2+a.x*sc,H/2+a.y*sc,2+a.m*2,0,7);g.fill()});if(B.some(a=>Math.abs(a.x)>6)||T%2500==0)init()}
+function f(){if(paused)return;try{step()}catch(e){init()}T++;S.age++;requestAnimationFrame(f)}
+init();loop(()=>step());f();
+</script></body></html>
